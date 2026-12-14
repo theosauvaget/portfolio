@@ -209,3 +209,28 @@ dialog button{position:fixed;top:16px;right:16px;font:700 1rem Archivo,sans-seri
   .split.club{grid-template-columns:1fr}
   .split.duel{grid-template-columns:1fr 1fr}
 }
+
+/* UE 4 et 5 : présentes en 2ème et 3ème année */
+.years{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;list-style:none;margin:0;padding:0;max-width:560px}
+.years li{border-top:6px solid #ffffff40;padding-top:10px;font-size:.9375rem;color:#ffffffb3}
+.years .on{border-color:var(--gold);color:var(--white);font-weight:700}
+.since{margin-top:32px}
+.since p{font-size:1.125rem;font-weight:700;color:var(--gold);margin-bottom:16px}
+.sub .from{align-self:center;padding:5px 10px;background:var(--gold);color:var(--ink);font-size:.8125rem;font-weight:700;white-space:nowrap}
+.years-h{margin-bottom:24px}
+.added{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:var(--gap);align-items:center;margin-top:var(--section)}
+.added h3{margin-bottom:24px;color:var(--gold)}
+@media(max-width:900px){.added{grid-template-columns:1fr}}
+.sub .wrap:has(.from){gap:24px}
+.sub~.sec [id]{scroll-margin-top:24px}
+
+/* UE 1 à 3 : preuves séparées par année */
+.parts{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap);margin-top:clamp(40px,5vw,64px)}
+.parts a{display:flex;align-items:center;gap:clamp(14px,2vw,28px);padding:clamp(18px,2.4vw,28px);background:var(--chalk);border-top:6px solid var(--pitch);text-decoration:none;line-height:1.4}
+.parts b{font-size:clamp(1.75rem,4vw,3rem);font-stretch:62%;font-weight:800;line-height:1;white-space:nowrap}
+.parts a:hover{background:var(--pitch);color:var(--white)}
+.yr{display:flex;align-items:center;gap:14px;margin-bottom:16px;font-weight:600}
+.yr b{padding:6px 12px;background:var(--gold);color:var(--ink);font-size:1.125rem}
+.soon{font-size:1.125rem;max-width:60ch}
+@media(max-width:600px){.parts{gap:12px}.parts a{flex-direction:column;align-items:flex-start}}
+@media(max-width:600px){.split.side .logo{padding:16px}}
