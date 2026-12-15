@@ -320,3 +320,29 @@ dialog img{background:var(--tile)}
 .card.ue .btn::after{width:.34em;height:.34em;border-width:.09em .09em 0 0}
 .card.ue{transition:background .15s}
 .card.ue:hover{background:var(--gold)}.card.ue:hover .btn{color:var(--ink);background:none}
+/* Mosaïques : grande case 2x2 */
+.wall .big{grid-column:span 2;grid-row:span 2;aspect-ratio:auto;height:100%}
+/* Orléans aux couleurs du RCO : photos teintées noir / jaune / rouge, vraies couleurs au survol */
+.sec.orleans{position:relative;isolation:isolate;overflow:hidden;border-top:8px solid var(--gold)}
+.sec.orleans::before{content:"";position:absolute;inset:0;z-index:-1;background:url(lames.svg) 100% 0/auto 70% no-repeat;opacity:.5}
+.wall.orl figure>a{position:absolute;inset:0;display:block;overflow:hidden;isolation:isolate}
+.wall.orl figure>a img{filter:grayscale(1) contrast(1.25) brightness(1.08);transition:filter .5s,transform .6s}
+.wall.orl figure>a::after{content:"";position:absolute;inset:0;background:linear-gradient(165deg,var(--gold) 0 52%,#ff9d00 74%,var(--red) 100%);mix-blend-mode:multiply;transition:opacity .5s;pointer-events:none}
+.wall.orl figure>a:hover img,.wall.orl figure>a:focus-visible img{filter:none;transform:scale(1.03)}
+.wall.orl figure>a:hover::after,.wall.orl figure>a:focus-visible::after{opacity:0}
+.wall.orl .tag{background:var(--gold);color:var(--ink);display:flex;align-items:flex-end;padding:clamp(12px,1.6vw,22px);overflow:hidden}
+.wall.orl .tag::before{content:"";position:absolute;right:-18%;top:-6%;width:64%;height:62%;transform:skewX(-29deg);background:linear-gradient(90deg,var(--red) 0 42%,#0000 42% 60%,var(--ink) 60%)}
+.wall.orl .tag span{position:relative;font-weight:900;font-stretch:62%;text-transform:uppercase;font-size:clamp(1.9rem,5.2vw,4.4rem);line-height:.9;letter-spacing:-.01em;white-space:nowrap}
+@media(max-width:700px){.wall.orl .tag span{font-size:min(10vw,3.2rem)}}
+@media(prefers-reduced-motion:reduce){.wall.orl figure>a img,.wall.orl figure>a::after{transition:none}}
+@media(max-width:700px){.wall .big{aspect-ratio:3/4;height:auto}}
+/* ===== Thème Orléans : la ville en fond, teintée or RCO ===== */
+.orl-bg{position:absolute;inset:0;z-index:-2;overflow:hidden;background:var(--ink)}
+.orl-bg i{position:absolute;inset:-8px;background-size:cover;filter:grayscale(1) sepia(.85) saturate(2.4) hue-rotate(-4deg) brightness(.95) contrast(1.05);transform:scale(1.03)}
+.orl-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,10,10,.93) 0,rgba(10,10,10,.72) 36%,rgba(10,10,10,.18) 70%,rgba(10,10,10,0)),linear-gradient(0deg,rgba(10,10,10,.8),rgba(10,10,10,0) 42%)}
+.hero.photo .orl-bg::after{background:linear-gradient(90deg,rgba(10,10,10,.9) 0,rgba(10,10,10,.66) 42%,rgba(10,10,10,.3)),linear-gradient(0deg,rgba(10,10,10,.75),rgba(10,10,10,0) 50%)}
+@media(max-width:700px){.orl-bg::after{background:linear-gradient(0deg,rgba(10,10,10,.97) 0,rgba(10,10,10,.82) 55%,rgba(10,10,10,.35))}}
+/* Bas de page : la Loire et la cathédrale */
+.foot{isolation:isolate;overflow:hidden}
+.foot::before{content:"";position:absolute;inset:0;z-index:-2;background:url(img/orl-quais-soir.jpg) 50% 38%/cover;filter:grayscale(1) sepia(.85) saturate(2.4) hue-rotate(-4deg) brightness(.85)}
+.foot::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(10,10,10,.95) 0,rgba(10,10,10,.8) 45%,rgba(10,10,10,.45)),linear-gradient(0deg,rgba(10,10,10,.9),rgba(10,10,10,0) 60%)}
