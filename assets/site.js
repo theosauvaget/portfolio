@@ -24,4 +24,11 @@
   const d=$('dialog'),im=$('img',d);
   document.addEventListener('click',e=>{const l=e.target.closest('figure a');if(!l)return;e.preventDefault();im.src=l.href;im.alt=$('img',l).alt;d.showModal()});
   d.onclick=()=>d.close();
+
+  // Apparition douce des blocs au défilement
+  const rv=[...document.querySelectorAll('main .sec .wrap>*,main .band .in,.doors>*,.trio>*,.tcols>*,.xps>*,.tl>*,.recap>*,.facts>*,.parts-gea>*,.wall>*')];
+  if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
+    const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+    rv.forEach(e=>{e.classList.add('rv');io.observe(e)});
+  }
 })();
